@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local / optional
+*.local
+.env
+.env.local
+
+# Cursor/IDE saved assets (screenshot is in repo root)
+assets/

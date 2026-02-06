@@ -1,0 +1,220 @@
+/* Perplexity-inspired theme — teal/aqua accents, clean & modern */
+/* Targets current Open WebUI (Tailwind/SvelteKit); use hard refresh (Ctrl+Shift+R) after deploy */
+
+:root {
+  --teal-primary: #21808d;
+  --teal-dark: #1a656f;
+  --cyan-accent: #00c2ff;
+  --cyan-light: #e6faff;
+  --bg-light: #ffffff;
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --text-dark: #0f172a;
+  --text-muted: #475569;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* ——— HIGH SPECIFICITY: beat app CSS that loads after us ——— */
+/* Kill ALL grey lines: transparent borders + no shadows */
+html body,
+html body *,
+html body *::before,
+html body *::after {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+html body *::before,
+html body *::after {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+/* Tailwind border/divide — force invisible */
+html body [class*="border-gray"],
+html body [class*="border-neutral"],
+html body [class*="border-slate"],
+html body [class*="divide-gray"],
+html body [class*="divide-neutral"],
+html body [class*="border-t"],
+html body [class*="border-b"],
+html body [class*="border-l"],
+html body [class*="border-r"],
+html body [class*="divide-y"] > *,
+html body [class*="divide-x"] > * {
+  border-color: transparent !important;
+}
+html body [class*="shadow"] {
+  box-shadow: none !important;
+}
+
+/* ——— Visible base ——— */
+html,
+html body,
+html.dark body,
+html.dark {
+  background-color: var(--surface) !important;
+  color: var(--text-dark) !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif !important;
+}
+
+html.dark .dark\:bg-gray-800,
+html.dark .dark\:bg-gray-900,
+html.dark [class*="dark:bg-gray"],
+html.dark [class*="dark:bg-base"] {
+  background-color: var(--surface) !important;
+  color: var(--text-dark) !important;
+}
+
+html body.bg-base-200,
+html body.bg-base-100,
+html body .bg-base-200,
+html body .bg-base-100,
+html body .bg-gray-100,
+html body .bg-gray-50,
+html body [class*="bg-base-"],
+html body [class*="bg-gray-1"],
+html body [class*="bg-white"] {
+  background-color: var(--surface) !important;
+  color: var(--text-dark) !important;
+}
+
+/* ——— Kill background grid ——— */
+html body main,
+html body main *,
+html body [data-sveltekit-preload-data],
+html body [data-sveltekit-preload-data] * {
+  background-image: none !important;
+}
+
+html body aside hr,
+html body [class*="drawer-side"] hr,
+html body hr {
+  border: none !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+/* Main content area */
+html body main,
+html body [data-sveltekit-preload-data],
+html body [class*="max-w-"],
+html body .container,
+html body .prose {
+  background-color: var(--surface) !important;
+  color: var(--text-dark) !important;
+  border-radius: 0.75rem;
+}
+
+/* Sidebar */
+html body aside,
+html body .drawer-side,
+html body [class*="sidebar"],
+html body .bg-base-300,
+html body .bg-gray-200,
+html body [class*="bg-gray-2"] {
+  background-color: var(--surface-2) !important;
+  color: var(--text-dark) !important;
+}
+
+/* User message bubbles — soft teal border (override global transparent) */
+html body [data-role="user"] .chat-bubble,
+html body [data-role="user"] [class*="bg-"],
+html body .message-user,
+html body .chat-bubble-user {
+  background-color: #f0f9ff !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: rgba(33,128,141,0.2) !important;
+  border-radius: 1rem !important;
+  color: var(--text-dark) !important;
+}
+
+/* Assistant message bubbles */
+html body [data-role="assistant"] .chat-bubble,
+html body [data-role="assistant"] [class*="bg-"],
+html body .message-assistant,
+html body .chat-bubble-assistant {
+  background-color: #ecfdf5 !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: rgba(14,165,233,0.15) !important;
+  border-radius: 1rem !important;
+  color: var(--text-dark) !important;
+}
+
+/* Input area — only visible border (teal) */
+html body textarea,
+html body input[type="text"],
+html body [contenteditable="true"],
+html body [class*="input"],
+html body [class*="prompt"] {
+  background-color: #ffffff !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: var(--teal-primary) !important;
+  border-radius: 0.75rem !important;
+  color: var(--text-dark) !important;
+}
+
+html body textarea:focus,
+html body input:focus,
+html body [contenteditable="true"]:focus {
+  border-color: var(--cyan-accent) !important;
+  box-shadow: 0 0 0 3px rgba(0,194,255,0.15) !important;
+}
+
+/* Primary / send button (exclude switch toggles) */
+html body button[type="submit"],
+html body [aria-label*="Send"],
+html body [aria-label*="send"],
+html body #send-message-button,
+html body .btn-primary,
+html body [class*="btn-primary"],
+html body button.rounded-full.bg-black:not([role="switch"]):not([aria-checked]),
+html body button.rounded-full[class*="bg-"]:not([role="switch"]):not([aria-checked]) {
+  background-color: var(--teal-primary) !important;
+  color: white !important;
+  border-width: 0 !important;
+  border-color: transparent !important;
+  border-radius: 0.75rem !important;
+}
+
+html body button[type="submit"]:hover,
+html body #send-message-button:hover,
+html body .btn-primary:hover {
+  background-color: var(--cyan-accent) !important;
+}
+
+/* Links */
+html body a {
+  color: var(--teal-primary) !important;
+}
+
+/* Toggle switches — OFF = gray, ON = teal */
+html body [role="switch"][aria-checked="false"],
+/* Switch track when off — gray so it’s clearly “off” */
+html body [role="switch"][aria-checked="false"],
+html body [role="switch"]:not([aria-checked="true"]),
+html body [aria-checked="false"],
+html body [data-state="off"],
+html body button[role="switch"]:not([aria-checked="true"]),
+html body button[aria-checked="false"],
+html body button.rounded-full[aria-checked="false"],
+html body [aria-checked="false"][class*="rounded-full"],
+html body [data-state="off"][class*="rounded-full"] {
+  background-color: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+}
+html body [role="switch"][aria-checked="true"],
+html body [aria-checked="true"],
+html body [data-state="on"],
+html body button.rounded-full[aria-checked="true"] {
+  background-color: var(--teal-primary) !important;
+  border-color: var(--teal-primary) !important;
+}
+
+html body,
+html body * {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

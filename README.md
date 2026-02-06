@@ -50,6 +50,10 @@ Go to **http://localhost:3000** and do a hard refresh (Ctrl+Shift+R or Cmd+Shift
 docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name openwebui-perplexity --restart unless-stopped openwebui-perplexity
 ```
 
+### Windows: run the theme (no custom paths)
+
+After you’ve built the image once, double‑click **`start-openwebui-theme.bat`** (or run it from the repo folder). It starts Docker Desktop if present, waits for Docker to be ready, then starts or creates the Open WebUI container and opens the browser. Works no matter where you cloned the repo.
+
 ## Updating the theme
 
 After you change `custom.css`:
@@ -69,8 +73,9 @@ After you change `custom.css`:
 |------|--------|
 | `Dockerfile` | Builds Open WebUI image with `custom.css` baked in |
 | `custom.css` | All theme styles (colors, no gray lines, toggles) |
-| `run.ps1` | PowerShell script to stop/remove and run the container (Windows) |
-| `start-ai-stack.bat` | Optional Windows startup script (Docker + Open WebUI + ComfyUI + LM Studio) |
+| `run.ps1` | PowerShell: stop/remove container and run it again (Windows) |
+| `start-openwebui-theme.bat` | **Start the themed Open WebUI** — works for anyone (starts Docker, then container, opens browser) |
+| `start-ai-stack.bat` | *Optional* example for a full local stack (Docker + Open WebUI + ComfyUI + LM Studio). **Edit the paths inside** to match your machine (theme path, ComfyUI path, etc.). |
 
 ## Customization
 

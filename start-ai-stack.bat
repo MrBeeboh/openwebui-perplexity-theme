@@ -2,6 +2,8 @@
 setlocal EnableDelayedExpansion
 title AI Stack Control Center - Perplexity Theme
 color 0A
+:: --- EXAMPLE: Full local stack (Docker + Open WebUI + ComfyUI + LM Studio) ---
+:: Edit the paths below to match YOUR machine. Most users should use start-openwebui-theme.bat instead.
 :: --- CONFIGURATION ---
 set FALCON_MODEL=falcon-h1r-7b
 set COMFYUI_STARTUP_WAIT=15
